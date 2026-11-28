@@ -325,7 +325,7 @@
     </style>
   </head>
   <body>
-    <main class="page">
+    <main class="page" tabindex="0" autofocus>
       <header>
         <div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span> TV Remote Lab</div>
         <div class="live"><span class="live-dot" aria-hidden="true"></span>等待按鍵</div>
@@ -333,7 +333,7 @@
 
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">遙控器按鍵測試</h1>
-        <p>按下遙控器上的任意按鍵，這裡會即時顯示裝置傳來的訊號。</p>
+        <p>先按方向鍵或 OK 測試；若沒有反應，請先讓瀏覽器焦點進入網頁。</p>
       </section>
 
       <div class="layout">
@@ -395,7 +395,7 @@
 
       <aside class="tip">
         <span class="tip-icon" aria-hidden="true">ⓘ</span>
-        <span>請先用電視瀏覽器開啟此頁面，再按下遙控器測試。音量、電源等按鍵可能由 Android TV 系統直接處理，因此瀏覽器不一定收得到。</span>
+        <span>頁面會在開啟時嘗試取得焦點。若按鍵仍無反應，可用遙控器移動焦點到頁面上的「清除」按鈕，再測方向鍵或 OK。音量、電源等按鍵可能由 Android TV 系統直接處理，瀏覽器不一定收得到。</span>
       </aside>
     </main>
 
@@ -410,6 +410,8 @@
       const history = [];
       let activeKey = null;
       let releaseTimer;
+
+      document.querySelector(".page").focus();
 
       const friendlyNames = {
         ArrowUp: "上",
